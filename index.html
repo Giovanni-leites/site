@@ -1,79 +1,141 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Download do Jogo de Cartas</title>
+  <meta charset="UTF-8">
+  <title>Jogo de Cartas Avançado Mario-like</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+    .card {
+      display: inline-block;
+      width: 120px;
+      height: 160px;
+      margin: 10px;
+      padding: 10px;
+      background-color: white;
+      border: 2px solid #333;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.1);
+    }
+    #player-cards, #computer-cards {
+      margin: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #scores {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
 </head>
 <body>
-<h1>Baixar Jogo de Cartas Mario-like</h1>
-<p>Clique no link abaixo para baixar o jogo:</p>
-<a id="downloadLink" download="jogo-de-cartas.html">Baixar Jogo</a>
+  <h1>Jogo de Cartas Avançado Mario-like</h1>
+  
+  <div id="player-cards"></div>
+  <button onclick="playRound()">Jogar Carta</button>
+  <div id="computer-cards"></div>
+  
+  <h2 id="result"></h2>
+  <div id="scores">Sua pontuação: 0 | Computador: 0</div>
 
-<script>
-const conteudo = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<title>Jogo de Cartas Avançado Mario-like</title>
-<style>
-body { font-family: Arial, sans-serif; text-align: center; background-color: #f0f0f0; }
-.card { display: inline-block; width: 120px; height: 160px; margin: 10px; padding: 10px; background-color: white; border: 2px solid #333; border-radius: 8px; cursor: pointer; transition: transform 0.2s; }
-.card:hover { transform: scale(1.1); }
-#player-cards, #computer-cards { margin: 20px; }
-button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; }
-#scores { margin-top: 20px; font-size: 18px; }
-</style>
-</head>
-<body>
-<h1>Jogo de Cartas Avançado Mario-like</h1>
-<div id="player-cards"></div>
-<button onclick="playRound()">Jogar Carta</button>
-<div id="computer-cards"></div>
-<h2 id="result"></h2>
-<div id="scores">Sua pontuação: 0 | Computador: 0</div>
-<script>
-const cartas = [
-{nome: 'Goomba', poder: 2, efeito: 'nenhum'},
-{nome: 'Koopa', poder: 3, efeito: 'nenhum'},
-{nome: 'Piranha', poder: 4, efeito: 'nenhum'},
-{nome: 'Estrela', poder: 5, efeito: 'dobrar'},
-{nome: 'Cogumelo', poder: 1, efeito: 'recuperar'}
-];
-let playerHand = [], computerHand = [], playerScore = 0, computerScore = 0;
-function distribuirCartas() {
-playerHand = []; computerHand = []; playerScore = 0; computerScore = 0;
-for (let i=0;i<5;i++){ playerHand.push(cartas[Math.floor(Math.random()*cartas.length)]); computerHand.push(cartas[Math.floor(Math.random()*cartas.length)]);}
-mostrarCartas(); atualizarPlacar(); document.getElementById('result').innerText='';}
-function mostrarCartas(){ const playerDiv=document.getElementById('player-cards'); playerDiv.innerHTML=''; playerHand.forEach(carta=>{const cardDiv=document.createElement('div'); cardDiv.className='card'; cardDiv.innerHTML=\`<strong>\${carta.nome}</strong><br>Poder: \${carta.poder}\`; playerDiv.appendChild(cardDiv);}); document.getElementById('computer-cards').innerHTML='Cartas do Computador: ???';}
-function atualizarPlacar(){ document.getElementById('scores').innerText=\`Sua pontuação: \${playerScore} | Computador: \${computerScore}\`;}
-function aplicarEfeito(carta, scoreAtual){ if(carta.efeito==='dobrar') return scoreAtual*2; if(carta.efeito==='recuperar') return scoreAtual+1; return scoreAtual;}
-function playRound(){
-if(playerHand.length===0){
-let vencedor='';
-if(playerScore>computerScore)vencedor='Você venceu o jogo! 🏆';
-else if(playerScore<computerScore)vencedor='O computador venceu! 💻';
-else vencedor='Empate! 🤝';
-document.getElementById('result').innerText=\`Fim de jogo! \${vencedor}\`; return;}
-const playerCard=playerHand.shift();
-const computerCard=computerHand.shift();
-let playerPoder=aplicarEfeito(playerCard,playerCard.poder);
-let computerPoder=aplicarEfeito(computerCard,computerCard.poder);
-let resultado='';
-if(playerPoder>computerPoder){ playerScore++; resultado=\`Você venceu a rodada! \${playerCard.nome} (\${playerPoder}) > \${computerCard.nome} (\${computerPoder})\`; }
-else if(playerPoder<computerPoder){ computerScore++; resultado=\`Você perdeu a rodada! \${playerCard.nome} (\${playerPoder}) < \${computerCard.nome} (\${computerPoder})\`; }
-else { resultado=\`Empate na rodada! \${playerCard.nome} (\${playerPoder}) = \${computerCard.nome} (\${computerPoder})\`; }
-document.getElementById('computer-cards').innerHTML=\`Carta do Computador: \${computerCard.nome} (Poder: \${computerPoder})\`;
-document.getElementById('result').innerText=resultado;
-atualizarPlacar();
-mostrarCartas();
-}
-distribuirCartas();
-</script>
-</body>
-</html>`;
+  <script>
+    const cartas = [
+      {nome: 'Goomba', poder: 2, efeito: 'nenhum'},
+      {nome: 'Koopa', poder: 3, efeito: 'nenhum'},
+      {nome: 'Piranha', poder: 4, efeito: 'nenhum'},
+      {nome: 'Estrela', poder: 5, efeito: 'dobrar'},
+      {nome: 'Cogumelo', poder: 1, efeito: 'recuperar'}
+    ];
 
-const blob = new Blob([conteudo], {type: 'text/html'});
-document.getElementById('downloadLink').href = URL.createObjectURL(blob);
-</script>
+    let playerHand = [];
+    let computerHand = [];
+    let playerScore = 0;
+    let computerScore = 0;
+    
+    function distribuirCartas() {
+      playerHand = [];
+      computerHand = [];
+      playerScore = 0;
+      computerScore = 0;
+      
+      for (let i = 0; i < 5; i++) { // 5 cartas por jogador
+        playerHand.push(cartas[Math.floor(Math.random() * cartas.length)]);
+        computerHand.push(cartas[Math.floor(Math.random() * cartas.length)]);
+      }
+      mostrarCartas();
+      atualizarPlacar();
+      document.getElementById('result').innerText = '';
+    }
+
+    function mostrarCartas() {
+      const playerDiv = document.getElementById('player-cards');
+      playerDiv.innerHTML = '';
+      playerHand.forEach((carta, i) => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'card';
+        cardDiv.innerHTML = `<strong>${carta.nome}</strong><br>Poder: ${carta.poder}`;
+        playerDiv.appendChild(cardDiv);
+      });
+
+      const computerDiv = document.getElementById('computer-cards');
+      computerDiv.innerHTML = 'Cartas do Computador: ???';
+    }
+
+    function atualizarPlacar() {
+      document.getElementById('scores').innerText = `Sua pontuação: ${playerScore} | Computador: ${computerScore}`;
+    }
+
+    function aplicarEfeito(carta, scoreAtual) {
+      if (carta.efeito === 'dobrar') return scoreAtual * 2;
+      if (carta.efeito === 'recuperar') return scoreAtual + 1;
+      return scoreAtual;
+    }
+
+    function playRound() {
+      if (playerHand.length === 0) {
+        // Fim do jogo
+        let vencedor = '';
+        if (playerScore > computerScore) vencedor = 'Você venceu o jogo! 🏆';
+        else if (playerScore < computerScore) vencedor = 'O computador venceu! 💻';
+        else vencedor = 'Empate! 🤝';
+        document.getElementById('result').innerText = `Fim de jogo! ${vencedor}`;
+        return;
+      }
+
+      const playerCard = playerHand.shift();
+      const computerCard = computerHand.shift();
+
+      let playerPoder = aplicarEfeito(playerCard, playerCard.poder);
+      let computerPoder = aplicarEfeito(computerCard, computerCard.poder);
+
+      let resultado = '';
+      if (playerPoder > computerPoder) {
+        playerScore++;
+        resultado = `Você venceu a rodada! ${playerCard.nome} (${playerPoder}) > ${computerCard.nome} (${computerPoder})`;
+      } else if (playerPoder < computerPoder) {
+        computerScore++;
+        resultado = `Você perdeu a rodada! ${playerCard.nome} (${playerPoder}) < ${computerCard.nome} (${computerPoder})`;
+      } else {
+        resultado = `Empate na rodada! ${playerCard.nome} (${playerPoder}) = ${computerCard.nome} (${computerPoder})`;
+      }
+
+      document.getElementById('computer-cards').innerHTML = `Carta do Computador: ${computerCard.nome} (Poder: ${computerPoder})`;
+      document.getElementById('result').innerText = resultado;
+      atualizarPlacar();
+      mostrarCartas();
+    }
+
+    distribuirCartas();
+  </script>
 </body>
 </html>
